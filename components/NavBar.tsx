@@ -1,0 +1,58 @@
+'use client'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Wordmark } from '@/components/ui/Logo'
+import { cx } from '@/lib/cx'
+import { APP_NAME } from '@/lib/brand'
+
+export const NAV = [
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/practice', label: 'Practise', icon: 'book-open' },
+  { href: '/progress', label: 'Progress', icon: 'bar-chart' },
+  { href: '/settings', label: 'Settings', icon: 'settings' },
+] as const
+
+export function isActive(path: string, href: string) {
+  return href === '/' ? path === '/' : path.startsWith(href)
+}
+
+/** Figma "Nav Bar": wordmark left, the student's avatar (accent ring) right; desktop adds text links. */
+export function NavBar({ name }: { name: string }) {
+  const path = usePathname()
+  return (
+    <header className="sticky top-0 z-20 border-b border-border bg-surface pt-[env(safe-area-inset-top)]">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-10">
+        <Link href="/" aria-label={`${APP_NAME}, home`} className="flex min-w-0">
+          <Wordmark className="w-full" />
+        </Link>
+        <div className="flex shrink-0 items-center gap-6">
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex gap-6">
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    aria-current={isActive(path, n.href) ? 'page' : undefined}
+                    className={cx('text-label', isActive(path, n.href) ? 'text-primary' : 'text-muted hover:text-ink')}
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Link
+            href="/settings"
+            aria-label={`${name}’s settings`}
+            className="grid size-11 place-items-center rounded-full"
+          >
+            {/* 36px avatar inside a 44px tap area. */}
+            <span className="grid size-9 place-items-center rounded-full border-[1.5px] border-rose bg-rose-tint text-label text-ink">
+              {name.slice(0, 1).toUpperCase()}
+            </span>
+          </Link>
+        </div>
+      </div>
+    </header>
+  )
+}

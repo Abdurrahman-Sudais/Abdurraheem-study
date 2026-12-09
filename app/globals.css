@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+
+/* Dark mode is a class on <html>, toggled in Settings (Figma: Color/Dark collection). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens, copied from the Figma variables in "Rahmah's Prep Room", recoloured navy + amber for Abdurraheem.
+ * Token names are kept (mint = primary tint, rose = accent) so components didn't change.
+ * Figma name                → CSS variable            → Tailwind class
+ * color/brand/primary       → --color-primary         → bg-primary / text-primary / border-primary
+ * color/brand/primary-hover → --color-primary-hover   → hover:bg-primary-hover
+ * color/brand/mint          → --color-mint            → bg-mint
+ * color/accent/rose         → --color-rose            → text-rose
+ * color/accent/rose-tint    → --color-rose-tint       → bg-rose-tint
+ * color/feedback/wrong      → --color-wrong           → text-wrong (wrong answers ONLY)
+ * color/feedback/wrong-tint → --color-wrong-tint
+ * color/bg/page|surface|subtle, color/border/default|strong, color/text/primary|secondary|on-primary
+ * space/1..12 = Tailwind's default 4px spacing scale (p-1 = 4px … p-12 = 48px)
+ * radius/sm|md|lg = 8|12|16 → rounded-sm / rounded-md (cards) / rounded-lg
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-primary: #1e3a8a; /* navy */
+  --color-primary-hover: #172e6e;
+  --color-mint: #e8eefb; /* primary tint */
+  --color-rose: #e8971f; /* amber accent */
+  --color-rose-tint: #fdf3e3;
+  --color-wrong: #c0392b;
+  --color-wrong-tint: #fbeae8;
+  --color-bg: #f6f8fc;
+  --color-surface: #ffffff;
+  --color-subtle: #edf1f8;
+  --color-border: #dbe2ee;
+  --color-border-strong: #b6c2d6;
+  --color-ink: #121a2e;
+  --color-muted: #566079;
+  --color-on-primary: #ffffff;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Figma text styles */
+  --text-display: 2.5rem;
+  --text-display--line-height: 3rem;
+  --text-display--letter-spacing: -0.0625rem;
+  --text-display--font-weight: 700;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 2.125rem;
+  --text-h1--letter-spacing: -0.03125rem;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.375rem;
+  --text-h2--line-height: 1.75rem;
+  --text-h2--letter-spacing: -0.015625rem;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.5rem;
+  --text-h3--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 600;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0.0125rem;
+  --text-caption--font-weight: 500;
+  --text-timer: 1.25rem;
+  --text-timer--line-height: 1.5rem;
+  --text-timer--font-weight: 600;
+}
+
+/* Figma Color/Dark collection: same names, night-study values. */
+.dark {
+  --color-primary: #7ea1f2;
+  --color-primary-hover: #9db8f6;
+  --color-mint: #1a2647;
+  --color-rose: #f2a93b;
+  --color-rose-tint: #3a2d18;
+  --color-wrong: #e8705f;
+  --color-wrong-tint: #3a1f1c;
+  --color-bg: #0d1220;
+  --color-surface: #151c2e;
+  --color-subtle: #1c2438;
+  --color-border: #283149;
+  --color-border-strong: #3a4561;
+  --color-ink: #e7ecf7;
+  --color-muted: #a0aac2;
+  --color-on-primary: #0d1220;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  /* Visible, consistent focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

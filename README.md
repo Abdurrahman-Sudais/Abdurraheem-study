@@ -1,0 +1,51 @@
+# Abdurraheem's Prep Room
+
+A personal JAMB / WAEC / NECO CBT practice app for Abdurraheem. Built with Next.js, Tailwind and Supabase. See `PLAN.md` for how it works.
+
+It is a copy of **Rahmah's Prep Room** with its own name and colours (navy + amber). The two apps **share one Supabase
+project**: the same question bank, and the same sign-in system. Each person's tests, scores and streak are private to
+their own account.
+
+- His name, the app name and the greeting emoji are in `lib/brand.ts`.
+- The colours are the tokens at the top of `app/globals.css` (light and dark).
+- After changing the logo colours, run `npm run icons` to redraw the phone home-screen icons.
+
+## Set up (once)
+
+The database is already set up by Rahmah's app, so **don't run the SQL files again**. Just:
+
+1. **Supabase → Authentication → URL Configuration → Redirect URLs**: add this app's address followed by
+   `/auth/callback`, e.g. `https://abdurraheems-prep-room.vercel.app/auth/callback`. Without it, "Forgot password?"
+   emails open the wrong page. (Keep Rahmah's address there too.)
+2. In Vercel, set the environment variables below. Use **the same Supabase values as Rahmah's app**.
+3. Open the app and use **Create account** with his email. His profile is named Abdurraheem automatically.
+
+## Environment variables
+
+Set these in Vercel (**Project → Settings → Environment Variables**) and in `.env.local` for running it on your computer:
+
+| Name | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Same as Rahmah's app |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same as Rahmah's app |
+| `SUPABASE_SERVICE_ROLE_KEY` | Same as Rahmah's app. Keep it private: never commit it or put it in a `NEXT_PUBLIC_` variable. |
+| `TEST_TOKEN_SECRET` | A new long random string for this app, e.g. the output of `openssl rand -hex 32` |
+| `ALLOWED_EMAILS` | **His email only.** Because the apps share accounts, also make sure Rahmah's app has `ALLOWED_EMAILS` set to her email, so each person can only use their own app. |
+
+## Deploy to Vercel
+
+Push this folder to its own GitHub repository, import it at vercel.com/new, add the environment variables above and deploy.
+
+## Develop
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # Vitest: scoring, mix/shuffle, streak
+npm run typecheck
+```
+
+Design previews with sample data (no Supabase needed): `/dev/home`, `/dev/setup`, `/dev/test`, `/dev/results`, `/dev/review`, `/dev/progress`, `/dev/settings`. They're turned off in production unless `ENABLE_PREVIEW=1`.
+
+The question bank (`questions.json`, `supabase/seed.sql`) and the migrations are kept in step with Rahmah's app. If you
+add questions, add them there and run the seed once; both apps see them.
