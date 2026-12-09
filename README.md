@@ -1,6 +1,7 @@
 # Abdurraheem's Prep Room
 
-A personal JAMB / WAEC / NECO CBT practice app for Abdurraheem. Built with Next.js, Tailwind and Supabase. See `PLAN.md` for how it works.
+A personal JAMB / WAEC / NECO CBT practice app for Abdurraheem, live at **https://abdurraheem-study.vercel.app**.
+Built with Next.js, Tailwind and Supabase. See `PLAN.md` for how it works.
 
 It is a copy of **Rahmah's Prep Room** with its own name and colours (navy + amber). The two apps **share one Supabase
 project**: the same question bank, and the same sign-in system. Each person's tests, scores and streak are private to
@@ -12,13 +13,17 @@ their own account.
 
 ## Set up (once)
 
-The database is already set up by Rahmah's app, so **don't run the SQL files again**. Just:
+The database is already set up by Rahmah's app, so `0001`–`0003` don't need running again. Just:
 
-1. **Supabase → Authentication → URL Configuration → Redirect URLs**: add this app's address followed by
-   `/auth/callback`, e.g. `https://abdurraheems-prep-room.vercel.app/auth/callback`. Without it, "Forgot password?"
-   emails open the wrong page. (Keep Rahmah's address there too.)
-2. In Vercel, set the environment variables below. Use **the same Supabase values as Rahmah's app**.
-3. Open the app and use **Create account** with his email. His profile is named Abdurraheem automatically.
+1. **Mathematics**: in the Supabase SQL Editor, run `supabase/migrations/0004_mathematics.sql` once, **then** the
+   whole of `supabase/seed.sql` (600 questions, including the 100 Mathematics ones). Order matters: the seed fails
+   on the maths questions if the migration hasn't run. If Supabase shows "Potential issue detected", choose
+   **Run without RLS** (it's a false alarm; this SQL creates no tables).
+2. **Supabase → Authentication → URL Configuration → Redirect URLs**: add
+   `https://abdurraheem-study.vercel.app/auth/callback`. Without it, "Forgot password?" emails open the wrong page.
+   (Keep Rahmah's address there too.)
+3. In Vercel, set the environment variables below. Use **the same Supabase values as Rahmah's app**.
+4. Open the app and use **Create account** with his email. His profile is named Abdurraheem automatically.
 
 ## Environment variables
 
