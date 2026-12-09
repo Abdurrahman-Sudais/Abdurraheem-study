@@ -36,6 +36,16 @@ Set these in Vercel (**Project → Settings → Environment Variables**) and in 
 | `SUPABASE_SERVICE_ROLE_KEY` | Same as Rahmah's app. Keep it private: never commit it or put it in a `NEXT_PUBLIC_` variable. |
 | `TEST_TOKEN_SECRET` | A new long random string for this app, e.g. the output of `openssl rand -hex 32` |
 | `ALLOWED_EMAILS` | **His email only.** Because the apps share accounts, also make sure Rahmah's app has `ALLOWED_EMAILS` set to her email, so each person can only use their own app. |
+| `ADMIN_EMAILS` | Optional. Comma-separated emails that may open the admin dashboard at `/admin`. They can always create an account and sign in, even when `ALLOWED_EMAILS` is set. |
+
+## Admin dashboard
+
+Open `/admin` on the site (e.g. `https://abdurraheem-study.vercel.app/admin`) and sign in with an email listed in `ADMIN_EMAILS`.
+Use your own email, not a student's: every other account is treated as a student. The first time, use **Create an account**.
+
+It shows every student on the shared Supabase project, so Abdurraheem and Rahmah appear in either app's dashboard:
+time spent (the total time of submitted tests), tests taken, average and best scores, streaks, minutes per day,
+score per test, averages per subject, and every test question by question. Anyone else who opens `/admin` gets a 404.
 
 ## Deploy to Vercel
 
