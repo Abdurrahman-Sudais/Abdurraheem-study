@@ -7,7 +7,8 @@ import { APP_NAME } from '@/lib/brand'
 
 export const NAV = [
   { href: '/', label: 'Home', icon: 'home' },
-  { href: '/practice', label: 'Practise', icon: 'book-open' },
+  { href: '/study', label: 'Study', icon: 'book-open' },
+  { href: '/practice', label: 'Practise', icon: 'target' },
   { href: '/progress', label: 'Progress', icon: 'bar-chart' },
   { href: '/settings', label: 'Settings', icon: 'settings' },
 ] as const

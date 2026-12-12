@@ -38,6 +38,22 @@ Set these in Vercel (**Project → Settings → Environment Variables**) and in 
 | `ALLOWED_EMAILS` | **His email only.** Because the apps share accounts, also make sure Rahmah's app has `ALLOWED_EMAILS` set to her email, so each person can only use their own app. |
 | `ADMIN_EMAILS` | Optional. Comma-separated emails that may open the admin dashboard at `/admin`. They can always create an account and sign in, even when `ALLOWED_EMAILS` is set. |
 
+## Study reminders
+
+Optional. A notification on the phone at a chosen time (Nigeria), only on days without a test. Set it up once for both apps:
+
+1. Run `supabase/migrations/0005_reminders.sql` in the Supabase SQL editor.
+2. Add `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` and `REMINDER_SECRET` (see `.env.example`) to **both** Vercel projects, with the same values, then redeploy both.
+3. Put your `REMINDER_SECRET` into `supabase/reminders-schedule.sql` **in the SQL editor** (not in the file, which is on GitHub) and run it.
+4. On each phone, open the app and tap **Turn on**.
+
+Students change their time in Settings. The admin can change it, turn it off or send a test from the student's page in `/admin`.
+
+## Study notes
+
+The **Study** tab has notes for every subject, read from `data/notes/`. To replace them, run
+`node scripts/import-notes.mjs path/to/notes.json`, then `npm test` to check them, and deploy. No database change is needed.
+
 ## Admin dashboard
 
 Open `/admin` on the site (e.g. `https://abdurraheem-study.vercel.app/admin`) and sign in with an email listed in `ADMIN_EMAILS`.
