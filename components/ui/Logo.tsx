@@ -1,5 +1,4 @@
 import { cx } from '@/lib/cx'
-import { STUDENT_NAME } from '@/lib/brand'
 
 /** Logo/Mark: open book (primary) with a star (accent). Uses theme colours, so it adapts to dark mode. */
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
@@ -22,7 +21,7 @@ export function Wordmark({ className }: { className?: string }) {
       <LogoMark size={32} className="shrink-0" />
       {/* Long names shorten with "…" on very narrow phones instead of pushing the avatar off-screen. */}
       <span className="min-w-0 truncate text-h3">
-        <span className="text-primary">{STUDENT_NAME}’s</span> <span className="text-ink">Prep Room</span>
+        <span className="text-primary">Prep</span> <span className="text-ink">Room</span>
       </span>
     </span>
   )

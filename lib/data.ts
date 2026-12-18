@@ -6,7 +6,6 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { dateKey } from '@/lib/streak'
 import { percent } from '@/lib/scoring'
 import { SUBJECTS, type Subject, type TestSubject } from '@/lib/types'
-import { STUDENT_NAME } from '@/lib/brand'
 
 export interface Profile {
   user_id: string
@@ -40,7 +39,7 @@ export const requireUser = cache(async function requireUser() {
 
 const DEFAULT_PROFILE = (uid: string): Profile => ({
   user_id: uid,
-  display_name: STUDENT_NAME,
+  display_name: 'Student',
   jamb_date: null,
   dark_mode: false,
   streak_current: 0,

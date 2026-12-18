@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { serverEnv } from '@/lib/env'
 import { safeNext } from '@/lib/safe-next'
-import { STUDENT_NAME } from '@/lib/brand'
+import { nameFromEmail } from '@/lib/brand'
 
 /**
  * `code` lets the form offer the right next step (e.g. "Create an account" after a failed sign-in).
@@ -60,8 +60,9 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
 
   const admin = createAdminClient()
   const { data: created, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true })
-  // The shared database gives every new profile the name 'Rahmah' by default; this app's accounts get this student's name.
-  if (created?.user) await admin.from('profile').update({ display_name: STUDENT_NAME }).eq('user_id', created.user.id)
+  // The shared database gives every new profile the name 'Rahmah' by default; here each student starts with a name from
+  // their email, which they can change in Settings.
+  if (created?.user) await admin.from('profile').update({ display_name: nameFromEmail(email) }).eq('user_id', created.user.id)
   if (error) {
     const exists = error.code === 'email_exists' || /already (been )?registered/i.test(error.message)
     return exists ? { message: 'You already have an account with this email.', code: 'exists' } : { message: 'Couldn’t create your account. Check your connection and try again.' }

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { LogoMark } from '@/components/ui/Logo'
 import { LoginForm } from './LoginForm'
 import { safeNext } from '@/lib/safe-next'
-import { STUDENT_NAME } from '@/lib/brand'
 
 export const metadata: Metadata = { title: 'Sign in' }
 
@@ -16,7 +15,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <LogoMark size={56} />
         </span>
         <h1 className="text-h1">
-          <span className="text-primary">{STUDENT_NAME}’s</span> Prep Room
+          <span className="text-primary">Prep</span> Room
         </h1>
         <p className="text-body text-muted">Your quiet study room for JAMB, WAEC and NECO practice.</p>
       </div>

@@ -8,7 +8,7 @@ describe('greeting', () => {
     [19, 'Good evening, Abdurraheem\u00a0⭐'],
     [23, 'Studying late, Abdurraheem?\u00a0🌙'],
     [3, 'Studying late, Abdurraheem?\u00a0🌙'],
-  ])('at %i:00 says "%s"', (h, title) => expect(greeting(h).title).toBe(title))
+  ])('at %i:00 says "%s"', (h, title) => expect(greeting(h, 'Abdurraheem').title).toBe(title))
 })
 
 describe('resultMessage', () => {
@@ -19,7 +19,7 @@ describe('resultMessage', () => {
     [55, 'Good effort, Abdurraheem'],
     [35, 'Keep pushing, Abdurraheem'],
     [10, 'Every expert started here, Abdurraheem'],
-  ])('%i%% → %s', (p, title) => expect(resultMessage(p).title).toBe(title))
+  ])('%i%% → %s', (p, title) => expect(resultMessage(p, 'Abdurraheem').title).toBe(title))
 })
 
 describe('formatting', () => {
