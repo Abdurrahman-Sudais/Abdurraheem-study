@@ -20,6 +20,22 @@ import { ReminderAdminCard } from '@/components/admin/ReminderAdminCard'
 import { adminAttemptFixture, adminStudents } from '../admin-fixtures'
 import { STUDENT_NAME } from '@/lib/brand'
 
+import { CompeteView } from '@/components/views/CompeteView'
+import type { ChallengeRow, Player } from '@/lib/compete-data'
+
+const LONG = 'Oluwadamilareoluwaseun Adebayo-Ogunleye'
+const P = (id: string, name: string): Player => ({ id, name, avatarUrl: null, visible: true })
+const previewPlayers = new Map<string, Player>([
+  ['me', P('me', 'Rahmah')],
+  ['a', P('a', LONG)],
+  ['b', P('b', 'Abdurraheem')],
+  ['c', P('c', 'Chidinmaobiageliugochukwu')],
+])
+const ch = (id: string, challenger: string, opponent: string, status: ChallengeRow['status'], c: number | null, o: number | null): ChallengeRow => ({
+  id, challenger, opponent, subject: 'physics', question_ids: [], status, c_started_at: null, c_answers: null, c_score: c, c_time_s: 40,
+  o_started_at: null, o_answers: null, o_score: o, o_time_s: 50, created_at: new Date().toISOString(), finished_at: null,
+})
+
 export const dynamic = 'force-dynamic'
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -81,6 +97,29 @@ export default async function Preview({ params }: { params: Promise<{ screen: st
       return (
         <Shell>
           <ProgressView name={STUDENT_NAME} attempts={attemptsFixture} streakState={{ current: 6, best: 9, lastDay: '2026-12-08' }} today={TODAY} month="2026-12" />
+        </Shell>
+      )
+    case 'compete':
+      return (
+        <Shell>
+          <CompeteView
+            period="week"
+            uid="me"
+            players={previewPlayers}
+            board={[
+              { id: 'a', name: LONG, avatarUrl: null, xp: 1240, wins: 12, rank: 1 },
+              { id: 'me', name: 'Rahmah', avatarUrl: null, xp: 980, wins: 3, rank: 2 },
+              { id: 'c', name: 'Chidinmaobiageliugochukwu', avatarUrl: null, xp: 980, wins: 1, rank: 2 },
+              { id: 'b', name: 'Abdurraheem', avatarUrl: null, xp: 15, wins: 0, rank: 4 },
+            ]}
+            challenges={[ch('1', 'a', 'me', 'opponent', 4, null), ch('2', 'me', 'c', 'opponent', 3, null), ch('3', 'me', 'a', 'done', 5, 2), ch('4', 'b', 'me', 'done', 4, 1)]}
+          />
+        </Shell>
+      )
+    case 'settings-long':
+      return (
+        <Shell>
+          <SettingsView email="oluwadamilareoluwaseun.adebayo-ogunleye@example.com" profile={{ display_name: LONG, jamb_date: '2027-04-15', dark_mode: false }} reminder={{ enabled: true, time: '19:00' }} stats={{ tests: 12, average: 74, streak: 5, daysToJamb: 117 }} />
         </Shell>
       )
     case 'settings':
