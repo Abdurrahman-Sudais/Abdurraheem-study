@@ -36,6 +36,8 @@
   --color-rose-tint: #fdf3e3;
   --color-wrong: #c0392b;
   --color-wrong-tint: #fbeae8;
+  --color-tip: #8a5a00;
+  --color-tip-tint: #fff4d6;
   --color-bg: #f6f8fc;
   --color-surface: #ffffff;
   --color-subtle: #edf1f8;
@@ -92,6 +94,8 @@
   --color-rose-tint: #3a2d18;
   --color-wrong: #e8705f;
   --color-wrong-tint: #3a1f1c;
+  --color-tip: #f2c25b;
+  --color-tip-tint: #362c14;
   --color-bg: #0d1220;
   --color-surface: #151c2e;
   --color-subtle: #1c2438;
