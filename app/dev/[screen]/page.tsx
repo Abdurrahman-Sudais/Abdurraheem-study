@@ -74,7 +74,7 @@ export default async function Preview({ params }: { params: Promise<{ screen: st
     case 'setup':
       return (
         <Shell>
-          <SetupForm name={STUDENT_NAME} initialSubjects={['physics', 'chemistry']} counts={PREVIEW_COUNTS} />
+          <SetupForm name={STUDENT_NAME} initialSubjects={['physics', 'chemistry']} utme={['english', 'economics', 'government', 'literature']} counts={PREVIEW_COUNTS} />
         </Shell>
       )
     case 'test':
