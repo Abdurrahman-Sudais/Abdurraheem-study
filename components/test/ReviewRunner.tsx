@@ -1,6 +1,7 @@
 'use client'
 import { BookmarkStar } from '@/components/BookmarkStar'
 import { questionItem } from '@/lib/bookmarks'
+import { EMOJI } from '@/lib/brand'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
@@ -10,9 +11,10 @@ import { OptionTile, type OptionState } from '@/components/ui/OptionTile'
 import { SourceTag } from '@/components/ui/SourceTag'
 import type { CellState } from '@/components/ui/GridCell'
 import { QuestionGrid } from './QuestionGrid'
-import { EMOJI } from '@/lib/brand'
 import { useSwipe } from '@/lib/use-swipe'
 import { CHOICES, SUBJECT_LABEL, type Choice, type Explanation, type Subject, type TestSubject } from '@/lib/types'
+import { PassageBox } from '@/components/test/PassageBox'
+import { gapNumber, type Passage } from '@/lib/passage-order'
 import { QuestionImage } from '@/components/test/QuestionImage'
 
 export interface ReviewItem {
@@ -24,6 +26,7 @@ export interface ReviewItem {
   answer: Choice
   chosen: Choice | null
   explanation?: Explanation | undefined
+  passage?: Passage
 }
 
 type Filter = 'all' | 'wrong' | 'skipped'
@@ -117,6 +120,7 @@ export function ReviewRunner({ attemptId, label, items, correct, when, backHref 
             <p className="rounded-md border border-border bg-surface p-5 text-body">{filter === 'wrong' ? `No wrong answers here. ${EMOJI}` : 'You answered every question.'}</p>
           ) : (
             <>
+              {item.passage && <PassageBox key={item.passage.id} passage={item.passage} gap={gapNumber(item.question)} />}
               <article key={item.id} className="flex flex-col gap-4 rounded-md border border-border bg-surface p-5 animate-slide-in lg:p-8" aria-labelledby="rq-heading">
                 <div className="flex items-center justify-between gap-2">
                   <SourceTag source={item.source} />
